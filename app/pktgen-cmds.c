@@ -1246,7 +1246,7 @@ debug_mempool_dump(port_info_t *pinfo __rte_unused, char *name __rte_unused)
     all = !strcmp(name, "all");
 
     if (all || !strcmp(name, "rx"))
-        rte_mempool_dump(stdout, l2p_get_rx_mp(pinfo->pid));
+        __mempool_dump(stdout, l2p_get_rx_mp(pinfo->pid));
     if (all || !strcmp(name, "tx"))
         __mempool_dump(stdout, l2p_get_tx_mp(pinfo->pid));
     if (all || !strcmp(name, "arp"))

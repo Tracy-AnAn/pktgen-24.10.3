@@ -101,6 +101,11 @@ parse_cores(uint16_t pid, const char *cores, int mode)
     char name[64];
     int mbuf_count = MAX_MBUFS_PER_PORT(1024, 1024);
 
+    /* In TX-only mode every mapped lcore transmits, so the port comes up
+     * with zero RX queues and no RX mempool. */
+    if (pktgen.flags & TXONLY_FLAG)
+        mode = LCORE_MODE_TX;
+
     core_map = alloca(MAX_ALLOCA_SIZE);
     if (!core_map)
         rte_exit(EXIT_FAILURE, "out of memory for core string\n");
@@ -153,7 +158,7 @@ parse_cores(uint16_t pid, const char *cores, int mode)
             break;
         }
 
-        if (port->rx_mp == NULL) {
+        if (mode != LCORE_MODE_TX && port->rx_mp == NULL) {
             /* Create the Rx mbuf pool one per lcore/port/queue */
             port->rx_mp = l2p_pktmbuf_create("RX", lport, port, mbuf_count, MEMPOOL_CACHE_SIZE);
             if (port->rx_mp == NULL)
