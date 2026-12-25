@@ -2512,7 +2512,8 @@ pktgen_port_restart(port_info_t *pinfo)
     if (rte_eth_dev_start(pinfo->pid) < 0)
         printf("Unable to start device %d\n", pinfo->pid);
 
-    pktgen_set_receive_state(pinfo, 0);
+    /* Restore RX processing unless pktgen runs in TX-only mode. */
+    pktgen_set_receive_state(pinfo, (pktgen.flags & TXONLY_FLAG) ? 1 : 0);
 
     pktgen_update_display();
 }

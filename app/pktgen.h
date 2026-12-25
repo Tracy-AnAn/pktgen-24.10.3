@@ -320,6 +320,7 @@ enum {                                    /* Pktgen flags bits */
        LATENCY_PAGE_FLAG      = (1 << 23), /**< Display latency page */
        STATS_PAGE_FLAG        = (1 << 24), /**< Display the physical port stats */
        XSTATS_PAGE_FLAG       = (1 << 25), /**< Display the physical port stats */
+       TXONLY_FLAG            = (1 << 26), /**< Enable TX-only mode, skip all RX processing */
        RESERVED_27            = (1 << 27),
        RESERVED_28            = (1 << 28),
        RESERVED_29            = (1 << 29),

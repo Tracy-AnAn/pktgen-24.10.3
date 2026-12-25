@@ -267,6 +267,12 @@ initialize_port_info(uint16_t pid)
             pktgen_log_panic("Enabling promiscuous failed: %s", rte_strerror(-rte_errno));
     }
 
+    /* TX-only mode: the RX queues are still configured and started, but all
+     * CPU-side RX processing is skipped so TX gets the full core and memory
+     * bandwidth. Incoming packets are dropped in the device without host cost. */
+    if (pktgen.flags & TXONLY_FLAG)
+        pktgen_set_port_flags(pinfo, STOP_RECEIVING_PACKETS);
+
     pktgen_log_info("   Setup port defaults");
     pktgen_port_defaults(pid);
 
