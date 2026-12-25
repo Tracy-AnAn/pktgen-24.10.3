@@ -7,6 +7,13 @@ Pktgen - Traffic Generator powered by DPDK
 
 ---
 
+> **Fork Notice**: This repository is a fork of
+> [Pktgen-DPDK/pktgen](https://github.com/Pktgen-DPDK/pktgen) release 24.10.3,
+> maintained here for custom development. The imported code remains under the
+> original BSD-3-Clause license (see [LICENSE](LICENSE)).
+
+---
+
 ``` console
 **Copyright &copy; \<2010-2024\>, Intel Corporation. All rights reserved.**
 
