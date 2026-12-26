@@ -1246,7 +1246,7 @@ debug_mempool_dump(port_info_t *pinfo __rte_unused, char *name __rte_unused)
     all = !strcmp(name, "all");
 
     if (all || !strcmp(name, "rx"))
-        rte_mempool_dump(stdout, l2p_get_rx_mp(pinfo->pid));
+        __mempool_dump(stdout, l2p_get_rx_mp(pinfo->pid));
     if (all || !strcmp(name, "tx"))
         __mempool_dump(stdout, l2p_get_tx_mp(pinfo->pid));
     if (all || !strcmp(name, "arp"))
@@ -2512,7 +2512,8 @@ pktgen_port_restart(port_info_t *pinfo)
     if (rte_eth_dev_start(pinfo->pid) < 0)
         printf("Unable to start device %d\n", pinfo->pid);
 
-    pktgen_set_receive_state(pinfo, 0);
+    /* Restore RX processing unless pktgen runs in TX-only mode. */
+    pktgen_set_receive_state(pinfo, (pktgen.flags & TXONLY_FLAG) ? 1 : 0);
 
     pktgen_update_display();
 }

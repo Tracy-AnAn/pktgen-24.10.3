@@ -73,6 +73,8 @@ pktgen_usage(const char *prgname)
            "  -l filename   Write log to filename\n"
            "  -s P:filepath PCAP packet stream file, 'P' is the port number\n"
            "  -P            Enable PROMISCUOUS mode on all ports\n"
+           "  --txonly      Enable TX-only mode, no RX processing on all ports\n"
+           "  --txonly-no-rxq Enable TX-only mode, RX queues are not initialized\n"
            "  -g address    Optional IP address and port number default is (localhost:0x5606)\n"
            "                If -g is used that enable socket support as a server application\n"
            "  -G            Enable socket support using default server values localhost:0x5606 \n"
@@ -145,6 +147,8 @@ pktgen_parse_args(int argc, char **argv)
     static struct option lgopts[] = {
         {"txd", required_argument, 0, 't'},
         {"rxd", required_argument, 0, 'r'},
+        {"txonly", no_argument, 0, 0},
+        {"txonly-no-rxq", no_argument, 0, 0},
         {NULL, 0, 0, 0}
     };
     // clang-format on
@@ -255,6 +259,16 @@ pktgen_parse_args(int argc, char **argv)
             break;
         case 'v':
             pktgen.verbose = 1;
+            break;
+
+        case 0: /* Long options without a short value. */
+            if (!strcmp(lgopts[option_index].name, "txonly")) {
+                pktgen.flags |= TXONLY_FLAG;
+                pktgen_log_info(">>> TX-only mode is enabled, RX processing is disabled");
+            } else if (!strcmp(lgopts[option_index].name, "txonly-no-rxq")) {
+                pktgen.flags |= TXONLY_FLAG | TXONLY_NO_RXQ_FLAG;
+                pktgen_log_info(">>> TX-only mode is enabled, RX queue init is skipped");
+            }
             break;
 
         case 'h': /* print out the help message */
