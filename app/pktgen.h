@@ -321,7 +321,7 @@ enum {                                    /* Pktgen flags bits */
        STATS_PAGE_FLAG        = (1 << 24), /**< Display the physical port stats */
        XSTATS_PAGE_FLAG       = (1 << 25), /**< Display the physical port stats */
        TXONLY_FLAG            = (1 << 26), /**< Enable TX-only mode, skip all RX processing */
-       RESERVED_27            = (1 << 27),
+       TXONLY_NO_RXQ_FLAG     = (1 << 27), /**< Enable TX-only mode without RX queues */
        RESERVED_28            = (1 << 28),
        RESERVED_29            = (1 << 29),
        RESERVED_30            = (1 << 30),

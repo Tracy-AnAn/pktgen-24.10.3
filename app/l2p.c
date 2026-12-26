@@ -101,9 +101,11 @@ parse_cores(uint16_t pid, const char *cores, int mode)
     char name[64];
     int mbuf_count = MAX_MBUFS_PER_PORT(1024, 1024);
 
-    /* In TX-only mode every mapped lcore transmits, so the port comes up
-     * with zero RX queues and no RX mempool. */
-    if (pktgen.flags & TXONLY_FLAG)
+    /* Bringing a port up with zero RX queues is supported only by some
+     * PMDs: the aim PMD guards for it explicitly, while mlx5 stops TX
+     * completions. --txonly-no-rxq opts in; forcing every mapped lcore
+     * to LCORE_MODE_TX keeps num_rx_qids at zero. */
+    if (pktgen.flags & TXONLY_NO_RXQ_FLAG)
         mode = LCORE_MODE_TX;
 
     core_map = alloca(MAX_ALLOCA_SIZE);
